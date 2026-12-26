@@ -1,28 +1,42 @@
-# Sprint 1 — Setup, CLI, Regra Operacional e Pipeline Simulado
+# Sprint 1 — Fundação, Contratos & Pipeline Simulado
 
-- **Alinhamento (Segunda):** 23/11/2026
-- **Entrega (Quarta):** 25/11/2026
-- **Critério de Aceite:** CLI executa `coletar`, `corrigir` e `analisar` sem erros com dados simulados persistidos no SQLite; regra binária (`1 = acerto`, `0 = falha`) e *system prompt* curto formalizados.
+- **Período:** 28/12/2026 (Seg) → 06/01/2027 (Qua) *(9 dias — absorve o feriado de Ano Novo)*
+- **Alinhamento (Segunda):** 04/01/2027
+- **Entrega (Quarta):** 06/01/2027
+- **Objetivo:** Congelar os contratos de dados (Dataset + SQLite), colocar o pipeline ponta a ponta rodando com `--mock` e iniciar a produção paralela do banco de perguntas (150 primeiras).
+- **Voltar:** [Backlog Geral](./backlog_geral.md) | [Cronograma](../cronogramas/cronograma_sprints.md)
 
 ---
 
 ## Tasks por Membro
 
-### Membro 1 (Engenharia de Coleta & API)
-- **[S1-T1]** Refatorar/estender a CLI em `app.py` com `argparse` expondo os subcomandos `coletar`, `corrigir` e `analisar` (além dos parâmetros `--config`, `--mock` e `--limit`).
-- **[S1-T2]** Configurar carregamento seguro de variáveis de ambiente (`python-dotenv`) e criar `.env.example` com placeholders de chaves (`GEMINI_API_KEY`, `OPENAI_API_KEY`) sem expor segredos no Git.
-- **[S1-T3]** Integrar a chamada de um provedor simulado (*mock*) na interface `LLMProvider` para permitir validação do fluxo de coleta sem consumo de cota real.
+### Membro 1 (`@N1dlan95`) — Coleta & Infra de API
+- [ ] **[S1-M1-T1]** Refatorar a CLI em `app.py` com `argparse` expondo os subcomandos `coletar`, `corrigir` e `analisar` (além de `--config`, `--mock` e `--limit`).
+- [ ] **[S1-M1-T2]** Configurar carregamento seguro de variáveis de ambiente (`python-dotenv`) e criar `.env.example` (`GEMINI_API_KEY`, `OPENAI_API_KEY`) sem expor chaves no Git.
+- [ ] **[S1-M1-T3]** Implementar `MockProvider` na interface `LLMProvider` para permitir rodar `coletar --mock` sem consumir cota de API.
 
-### Membro 2 (Curadoria & Auditoria de Dados)
-- **[S1-T4]** Redigir e documentar a definição operacional da variável aleatória binária (`1 = acerto`, `0 = falha/alucinação`), incluindo critérios para respostas evasivas ou parcialmente corretas.
-- **[S1-T5]** Definir e versionar em `config/experiment.yaml` o *system prompt* curto e padronizado (ex.: exigir resposta direta em no máximo 1 frase/termo) para estabilizar a variância de tokens de saída.
-- **[S1-T6]** Criar um mini-lote inicial de 10 perguntas factuais de teste para validar o formato de entrada (CSV/JSON) com campos `id`, `categoria`, `dificuldade`, `pergunta`, `gabarito` e `sinonimos_aceitos`.
+### Membro 2 (`@Arthur-Donato`) — Curadoria, Metodologia & Auditoria
+- [ ] **[S1-M2-T1]** Documentar a definição operacional da variável aleatória binária (`1 = acerto`, `0 = falha/alucinação`), incluindo regra para respostas evasivas ou parcialmente corretas.
+- [ ] **[S1-M2-T2]** Definir e versionar em `config/experiment.yaml` o *system prompt* curto e padronizado (resposta direta em no máximo 1 frase/termo) para estabilizar a variância de tokens.
+- [ ] **[S1-M2-T3]** Criar o mini-lote de 10 perguntas de teste (`data/questions_sample.csv`) no contrato oficial (`id`, `categoria`, `dificuldade`, `pergunta`, `gabarito`, `sinonimos_aceitos`).
+- [ ] **[S1-M2-T4]** Redigir as primeiras **75 perguntas** de suas categorias (ex.: *Ciência* e *Geografia*, 25 fáceis / 25 médias / 25 difíceis) em `data/questions_m2.csv`.
 
-### Membro 3 (Banco de Dados, Corretor & Testes)
-- **[S1-T7]** Revisar e validar o schema SQLite em `src/db.py` (`runs`, `questions`, `responses`, `grades`), garantindo compatibilidade com a regra `1 = acerto`, `0 = falha` e campos de metadados.
-- **[S1-T8]** Implementar gerador de dados simulados (*mock dataset* com ~40 respostas Bernoulli sintéticas, latências e tokens) para testar inserção, leitura e correção ponta a ponta.
-- **[S1-T9]** Criar teste de fumaça (*smoke test*) automatizado validando a execução sequencial `coletar --mock` → `corrigir` → `analisar` sobre o banco de testes.
+### Membro 3 (`@Joaodev1409`) — Banco de Dados, Corretor & Qualidade
+- [ ] **[S1-M3-T1]** Atualizar e congelar o schema SQLite em `src/db.py` (`runs`, `questions`, `responses`, `grades`), adicionando `dificuldade` e `sinonimos_aceitos` em `questions` e padronizando `grades` para a regra `1 = acerto, 0 = falha`.
+- [ ] **[S1-M3-T2]** Implementar gerador de dados simulados (*mock DB* com ≥ 100 respostas Bernoulli sintéticas em lotes de 20, latências e tokens realistas) para destravar o Membro 4 em paralelo.
+- [ ] **[S1-M3-T3]** Criar teste de fumaça (*smoke test*) validando o fluxo `coletar --mock` → `corrigir` → `analisar`.
+- [ ] **[S1-M3-T4]** Redigir as primeiras **75 perguntas** de suas categorias (ex.: *História* e *Computação*, 25 fáceis / 25 médias / 25 difíceis) em `data/questions_m3.csv`.
 
-### Membro 4 (Modelagem Estatística & Visualização)
-- **[S1-T10]** Estruturar o subcomando `analisar` conectando as consultas SQLite aos módulos de `src/analytics/` para gerar um resumo inicial (taxa empírica $\hat{p}$, média e desvio padrão de latência/tokens) nos dados simulados.
-- **[S1-T11]** Criar o esqueleto inicial do notebook `notebooks/relatorio_final.ipynb` com seções padronizadas (Introdução, Metodologia, Análise Exploratória, Modelos Discretos, Modelos Contínuos, Aderência e Conclusões).
+### Membro 4 (`@LucasDefensor`) — Estatística, Modelagem & Relatório
+- [ ] **[S1-M4-T1]** Conectar o subcomando `analisar` às consultas do SQLite para exibir um resumo inicial no terminal (taxa empírica $\hat{p}$, média e desvio padrão de latência e tokens) usando o *mock DB*.
+- [ ] **[S1-M4-T2]** Criar o esqueleto de `notebooks/relatorio_final.ipynb` com as seções oficiais (Introdução, Metodologia, EDA, Modelos Discretos, Modelos Contínuos, Aderência/Superdispersão e Conclusões) já lendo o *mock DB*.
+
+---
+
+## Critérios de Aceite (*Definition of Done*)
+
+- [ ] Contratos de Dataset e SQLite (`1 = acerto`, `0 = falha`) fechados e sem conflito entre código e documentação.
+- [ ] `python app.py coletar --mock`, `corrigir` e `analisar` executam sem erros de ponta a ponta.
+- [ ] *System prompt* e `.env.example` versionados no repositório.
+- [ ] 150 perguntas iniciais rascunhadas (75 em `questions_m2.csv` + 75 em `questions_m3.csv`) + mini-lote de 10 perguntas validado.
+- [ ] Esqueleto do notebook executa sobre o *mock DB* sem erros.

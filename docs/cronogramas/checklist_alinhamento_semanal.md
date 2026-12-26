@@ -1,7 +1,7 @@
 # Checklist de Alinhamento Semanal (10 Minutos)
 
-**Quando:** Toda segunda-feira, durante o horário da aula (**23/11, 30/11, 07/12, 14/12 e 21/12/2026**).  
-**Objetivo:** Revisar o progresso, destravar impedimentos técnicos e validar o escopo da entrega de quarta-feira.
+**Quando:** Toda segunda-feira (**04/01, 11/01, 18/01, 25/01 e 01/02/2027**).  
+**Papel no ciclo:** Check-in de meio de sprint (a sprint roda de quinta a quarta) para destravar bloqueios antes do *freeze* de terça-feira à noite e da entrega de quarta-feira.
 
 ---
 
@@ -9,23 +9,23 @@
 
 ### 1. Status Rápido por Membro (0:00 – 03:00 | ~45s por pessoa)
 Cada integrante responde objetivamente apenas 3 perguntas:
-- [ ] O que foi concluído desde a última quarta-feira?
-- [ ] Qual task está em andamento hoje para a entrega desta quarta?
-- [ ] Existe algum bloqueio técnico (API, dataset, SQLite, biblioteca)?
+- [ ] Quais checkboxes da minha sprint já fechei desde quinta-feira?
+- [ ] O que falta para o *freeze* de terça-feira à noite?
+- [ ] Existe algum bloqueio técnico (API, dataset, SQLite, biblioteca ou contrato)?
 
-### 2. Verificação de Contrato & Integração (03:00 – 06:00)
-- [ ] **Schema / Dados:** As colunas do SQLite (`runs`, `questions`, `responses`, `grades`) e formatos de CSV/JSON estão compatíveis entre coleta, corretor e análise?
-- [ ] **Branch / Git:** Todos os códigos recentes estão commitados e testáveis na `main` (ou branch de integração) sem conflitos?
-- [ ] **Reprodutibilidade:** As variáveis de ambiente (`.env`) e dependências (`requirements.txt`) estão atualizadas?
+### 2. Verificação de Contratos & Paralelismo (03:00 – 06:00)
+- [ ] **Contrato de Dados:** As colunas do SQLite (`runs`, `questions`, `responses`, `grades` com `1 = acerto, 0 = falha`) e o CSV/JSON das perguntas continuam idênticos entre todas as trilhas?
+- [ ] **Branch / Git:** Cada membro está com commits atualizados na sua área de arquivos sem conflitos na `main`?
+- [ ] **Reprodutibilidade:** `.env.example` e `requirements.txt` refletem todas as dependências atuais?
 
-### 3. Check Específico da Sprint da Semana (06:00 – 08:30)
-- **23/11 (Sprint 1):** Regra binária (`1 = acerto`, `0 = falha`) e *system prompt* curto fechados? Pipeline simulado roda ponta a ponta?
-- **30/11 (Sprint 2):** As 300 perguntas têm gabarito inequívoco e sinônimos? `perf_counter()` e *rate limit* testados sem erro 429?
-- **07/12 (Sprint 3):** `COMMIT` por requisição confirmado? Coleta piloto (20–30 perguntas) agendada e corretor validado?
-- **14/12 (Sprint 4):** Coleta completa (lotes de 20 em horários variados) com backup CSV garantido? Amostra de 10% sorteada para auditoria?
-- **21/12 (Sprint 5):** Todos os testes de aderência (KS, Qui-quadrado, QQ-plot, AIC/BIC) rodando no notebook? Gráficos exportados e divisão da fala da apresentação definida?
+### 3. Check Específico da Semana (06:00 – 08:30)
+- **04/01 (Sprint 1 — Entrega 06/01):** Contratos fechados? Pipeline `--mock` rodando ponta a ponta? M2 e M3 com as 75 primeiras perguntas cada? Notebook abrindo o *mock DB*?
+- **11/01 (Sprint 2 — Entrega 13/01):** 300 perguntas prontas para revisão cruzada M2↔M3? Runner com `perf_counter()`, *rate limit*, `COMMIT` por req e *resume* testados? Corretor e modelos discretos rodando no *mock DB*?
+- **18/01 (Sprint 3 — Entrega 20/01):** Coleta piloto (20–30 perguntas reais) concluída? Conferência manual 100% feita e corretor atingindo ≥ 90%? Notebook completo (incluindo contínuos e aderência) rodando no *mock DB*?
+- **25/01 (Sprint 4 — Entrega 27/01):** Coleta completa (300+ perguntas em lotes de 20 e horários variados) finalizada com backup CSV? Auditoria manual de 10% sorteada e viés/Kappa calculado? Descritivas reais geradas?
+- **01/02 (Sprint 5 — Entrega 03/02):** `notebooks/relatorio_final.ipynb` executando limpo (*Restart & Run All*) nos dados reais? Gráficos exportados em alta resolução? Slides finalizados e divisão de fala ensaiada?
 
-### 4. Decisões e Plano de Ação até Quarta-feira (08:30 – 10:00)
-- [ ] Registrar responsáveis e prazos para qualquer impedimento identificado.
-- [ ] Confirmar horário de *freeze* do código na terça-feira à noite para evitar quebras na entrega de quarta.
-- [ ] Validar quem fará o upload/demonstração da entrega da quarta-feira.
+### 4. Plano de Fechamento até Quarta-feira (08:30 – 10:00)
+- [ ] Definir dono e prazo para qualquer impedimento encontrado.
+- [ ] Confirmar *freeze* de código na **terça-feira à noite** (evita quebras no dia da entrega).
+- [ ] Confirmar quem demonstra/apresenta os entregáveis da quarta-feira.

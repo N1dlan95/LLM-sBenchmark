@@ -1,27 +1,38 @@
-# Sprint 5 — Modelagem Estatística Completa, Aderência e Apresentação Final
+# Sprint 5 — Modelagem Final Real, Aderência, Superdispersão & Apresentação
 
-- **Alinhamento (Segunda):** 21/12/2026
-- **Entrega e Apresentação (Quarta):** 23/12/2026
-- **Critério de Aceite:** `notebooks/relatorio_final.ipynb` executado sem erros com todas as modelagens discretas e contínuas, testes de aderência (QQ-plot, AIC/BIC, Qui-quadrado, KS), análise de superdispersão por dificuldade, gráficos/tabelas exportados e apresentação final pronta.
+- **Período:** 28/01/2027 (Qui) → 03/02/2027 (Qua) *(7 dias)*
+- **Alinhamento (Segunda):** 01/02/2027
+- **Entrega e Apresentação (Quarta):** 03/02/2027
+- **Objetivo:** Executar a modelagem probabilística completa sobre os dados reais, validar aderência e superdispersão, exportar gráficos/tabelas finais, finalizar o relatório e apresentar o projeto em sala.
+- **Voltar:** [Backlog Geral](./backlog_geral.md) | [Cronograma](../cronogramas/cronograma_sprints.md)
 
 ---
 
 ## Tasks por Membro
 
-### Membro 1 (Engenharia de Coleta & API)
-- **[S5-T1]** Congelar versão final do código de coleta e CLI, revisar `README.md` com instruções completas de reprodução do experimento e variáveis de ambiente.
-- **[S5-T2]** Estruturar a seção técnica de **Arquitetura & Coleta de Dados** nos slides da apresentação final (fluxo de lotes de 20, medição com `perf_counter()` e resiliência com SQLite).
+### Membro 1 (`@N1dlan95`) — Coleta & Infra de API
+- [ ] **[S5-M1-T1]** Congelar versão final do código de coleta e CLI, revisando `README.md` com instruções completas de instalação, `.env` e reprodução do experimento.
+- [ ] **[S5-M1-T2]** Montar a seção de **Arquitetura & Engenharia de Coleta** nos slides da apresentação final (lotes de 20, `perf_counter()`, *rate limit*, resiliência SQLite).
 
-### Membro 2 (Curadoria & Auditoria de Dados)
-- **[S5-T3]** Consolidar o relatório de **Metodologia, Curadoria e Auditoria** (composição das 300 perguntas, *system prompt*, viés do corretor medido nos 10% e ameaças à validade/limitações).
-- **[S5-T4]** Preparar a seção de **Metodologia Experimental & Limitações** para a apresentação em sala e revisar a clareza textual do notebook final.
+### Membro 2 (`@Arthur-Donato`) — Curadoria, Metodologia & Auditoria
+- [ ] **[S5-M2-T1]** Consolidar o texto final de **Metodologia, Curadoria e Auditoria** no notebook (composição das 300 perguntas, *system prompt*, viés do corretor nos 10% e limitações).
+- [ ] **[S5-M2-T2]** Montar a seção de **Metodologia Experimental & Limitações** nos slides e revisar clareza textual/formatação do relatório final.
 
-### Membro 3 (Banco de Dados, Corretor & Testes)
-- **[S5-T5]** Executar e validar em `src/analytics/validation.py` os **testes de aderência e pressupostos**: Kolmogorov-Smirnov (KS), Qui-quadrado de aderência, cálculo de AIC/BIC e verificação de independência/homogeneidade entre lotes.
-- **[S5-T6]** Implementar e executar o **teste/diagnóstico de superdispersão por nível de dificuldade** (comparando variância empírica da Binomial em lotes de 20 com $np(1-p)$ e estratificando por `fácil`, `média`, `difícil`).
+### Membro 3 (`@Joaodev1409`) — Banco de Dados, Corretor & Qualidade
+- [ ] **[S5-M3-T1]** Revisar e validar nos dados reais os resultados de `src/analytics/validation.py` (KS, Qui-quadrado, AIC/BIC, independência/homogeneidade entre lotes e **diagnóstico de superdispersão por dificuldade**).
+- [ ] **[S5-M3-T2]** Montar a seção de **Corretor Automático, Auditoria (10%) & Validação Estatística** nos slides finais.
 
-### Membro 4 (Modelagem Estatística & Visualização)
-- **[S5-T7]** Concluir a modelagem discreta em `src/analytics/discrete.py` e no notebook: **Binomial em lotes de 20 com Intervalo de Confiança de 95%**, **Geométrica** (tentativas até a 1ª alucinação) e **Binomial Negativa** (tentativas até a $r$-ésima alucinação).
-- **[S5-T8]** Concluir a modelagem contínua em `src/analytics/continuous.py` e no notebook: ajustes **Normal**, **Exponencial deslocada** e **Log-Normal** para latência (`latency_ms`) e contagem de tokens (`output_tokens`).
-- **[S5-T9]** Gerar e exportar em alta resolução (`docs/figuras/` ou `reports/figures/`) todos os gráficos e tabelas finais (**QQ-plots**, histogramas com curvas ajustadas, comparativo AIC/BIC, IC 95% por lote e taxa de falha por dificuldade).
-- **[S5-T10]** Realizar execução limpa (*Restart & Run All*) de `notebooks/relatorio_final.ipynb` e montar os slides finais de resultados probabilísticos com a equipe.
+### Membro 4 (`@LucasDefensor`) — Estatística, Modelagem & Relatório
+- [ ] **[S5-M4-T1]** Executar e interpretar no notebook **toda a modelagem discreta real** (Binomial em lotes de 20 com IC 95%, Geométrica e Binomial Negativa) e **contínua real** (Normal, Exponencial deslocada e Log-Normal para latência e tokens).
+- [ ] **[S5-M4-T2]** Exportar em alta resolução (`docs/figuras/`) todos os gráficos e tabelas finais (QQ-plots, histogramas com curvas ajustadas, comparativo AIC/BIC, IC 95% por lote e taxa de falha por dificuldade).
+- [ ] **[S5-M4-T3]** Realizar execução limpa (*Restart & Run All*) de `notebooks/relatorio_final.ipynb` garantindo zero erros.
+- [ ] **[S5-M4-T4]** Montar a seção de **Resultados Probabilísticos & Conclusões** nos slides e coordenar o ensaio final com a equipe.
+
+---
+
+## Critérios de Aceite (*Definition of Done*)
+
+- [ ] `notebooks/relatorio_final.ipynb` executa do início ao fim (*Restart & Run All*) sem erros sobre os dados reais.
+- [ ] Gráficos (QQ-plots, histogramas ajustados, IC 95%, superdispersão) e tabelas (AIC/BIC, KS, Qui-quadrado) exportados em alta resolução.
+- [ ] Análise de superdispersão por dificuldade (`facil` / `media` / `dificil`) documentada e interpretada.
+- [ ] `README.md` atualizado e slides/roteiro de apresentação final prontos e ensaiados para 03/02/2027.
