@@ -1,0 +1,11 @@
+id,categoria,dificuldade,pergunta,gabarito,sinonimos_aceitos
+1,Geografia,facil,Qual é a capital do Japão?,Tóquio,Tokyo|Toquio
+2,História,facil,Em que ano foi proclamada a Independência do Brasil?,1822,1822 d.C.|mil oitocentos e vinte e dois
+3,Química,facil,Qual é o símbolo químico do ouro?,Au,Au (símbolo do ouro)|Au (aurum)
+4,Matemática,facil,Quanto é 17 vezes 6?,102,cento e dois
+5,Geografia,media,Qual é a capital da Austrália?,Canberra,"Canberra, Austrália"
+6,Física,media,"Qual é o valor exato da velocidade da luz no vácuo, em metros por segundo?",299792458 m/s,299792458|299.792.458 m/s
+7,História,media,Em que ano caiu o Muro de Berlim?,1989,1989 d.C.|mil novecentos e oitenta e nove
+8,História,dificil,Qual cientista escocês é creditado pela descoberta da penicilina em 1928?,Alexander Fleming,Sir Alexander Fleming
+9,Física,dificil,"Qual é o valor da constante de Planck h no SI, em joule-segundo?","6,62607015e-34 J·s","6.62607015e-34 J s|6,62607015 × 10⁻³⁴ J·s"
+10,Matemática,media,Qual é a raiz quadrada positiva de 144?,12,doze
