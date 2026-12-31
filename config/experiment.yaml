@@ -6,6 +6,15 @@ experiment:
   max_retries: 3
   retry_backoff_seconds: 2.0
 
+
+system_prompt: 
+  version: "1.0.0"
+  status: "draft"
+  author: "Arthur Barbosa Donato"
+  description: "Prompt curto para que as LLMs retornem apenas uma resposta direta"
+  content: | Responda apenas com o termo, nome, número ou frase curta. Não inclua explicações, contexto ou formatação adicional.
+
+
 temperatures:
   - 0.0
   - 0.5
